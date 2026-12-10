@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#141225">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Enxame">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" href="Enxame.ico">
+  <title>Enxame</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <h1>Enxame</h1>
+    <div class="meta">
+      <span>Recorde <b id="best">0</b></span>
+      <button class="chip" id="pwaInstallOpen" type="button">Instalar iPhone</button>
+      <button class="chip" id="mute" type="button" aria-pressed="false">Som: ligado</button>
+      <button class="chip" id="pause" type="button">Pausa</button>
+      <button class="chip" id="quit" type="button">Sair</button>
+    </div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="cv" role="img" aria-label="Área de jogo do Enxame"></canvas>
+    <div class="chip power-button" id="power" role="status" aria-live="polite" hidden>Escudo: 20s</div>
+    <div class="ov" id="ovStart">
+      <p class="eyebrow">Sobrevive à onda</p>
+      <h2>ENXAME</h2>
+      <p class="lead">Só te mexes. O tiro é automático. Apanha gemas, sobe de nível e escolhe poderes.</p>
+      <p class="swlab">Escolhe uma das seis formas e cores</p>
+      <div class="swatches" id="sw" role="group" aria-label="Forma e cor da personagem"></div>
+      <button class="btn" id="play" type="button">Jogar</button>
+      <p class="keys">Arrasta para mover. O tiro é automático. Duplo toque ou clique no campo de jogo ativa o poder da personagem.</p>
+    </div>
+    <div class="ov" id="ovChoose" hidden>
+      <p class="eyebrow" id="chEyebrow">Subiste de nível</p>
+      <h2 class="mid">Escolhe um poder</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="ov" id="ovPause" hidden>
+      <p class="eyebrow">Parado</p>
+      <h2 class="mid">Em pausa</h2>
+      <button class="btn" id="resume" type="button">Continuar</button>
+    </div>
+    <div class="ov" id="ovOver" hidden>
+      <p class="eyebrow">Fim de jogo</p>
+      <p class="score" id="oScore">0</p>
+      <p class="new" id="oNew" hidden>Novo recorde</p>
+      <p class="lead" id="oStats"></p>
+      <button class="btn" id="again" type="button">Outra vez</button>
+    </div>
+  </div>
+  <div class="install-dialog" id="installDialog" role="dialog" aria-modal="true" aria-labelledby="installHeading" hidden>
+    <section class="install-card">
+      <button class="chip install-close" id="installClose" type="button">Fechar</button>
+      <p class="eyebrow">Enxame no iPhone</p>
+      <h2 id="installHeading">Adicionar ao Ecrã Principal</h2>
+      <p id="installStatus" class="install-status" role="status" aria-live="polite"></p>
+      <ol>
+        <li>Abre esta página no <strong>Safari</strong>, através de um endereço HTTPS. Se estás noutro navegador, copia o endereço e abre-o no Safari.</li>
+        <li>Toca em <strong>Partilhar</strong> (o quadrado com a seta para cima).</li>
+        <li>Escolhe <strong>Adicionar ao Ecrã Principal</strong> e confirma em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p id="offlineStatus" class="install-note" role="status" aria-live="polite">A primeira visita precisa de ligação à internet para guardar os ficheiros do jogo.</p>
+      <p class="install-note">Abre o jogo pelo novo ícone para o usar em modo app. Depois da primeira visita, o jogo funciona offline.</p>
+    </section>
+  </div>
+  <p class="help">Quatro bosses aparecem nos níveis 10, 20, 30 e 40. Os poderes e os drones podem evoluir até ao nível 5.</p>
+</main>
+<script>window.ENXAME_LEGACY = false;</script>
+<script src="pwa.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
